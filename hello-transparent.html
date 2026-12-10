@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello Animation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { background: transparent; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  svg { width: min(92vw, 600px); overflow: visible; cursor: pointer; }
+
+  #hello {
+    fill: none;
+    stroke: url(#ink);
+    stroke-width: 13;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+</style>
+</head>
+<body>
+
+<svg id="screen" viewBox="30 25 482 200" role="img" aria-label="hello">
+      <defs>
+        <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="500" y2="0">
+          <stop offset="0"    stop-color="#ff5f6d"/>
+          <stop offset="0.35" stop-color="#ffc371"/>
+          <stop offset="0.65" stop-color="#47e5bc"/>
+          <stop offset="1"    stop-color="#7a7cff"/>
+        </linearGradient>
+      </defs>
+      <path id="hello" d="
+        M 40 195
+        C 80 175, 138 105, 140 62
+        C 141 30, 114 34, 106 78
+        C 98 120, 90 170, 84 206
+        C 94 168, 116 134, 140 134
+        C 164 134, 156 166, 150 185
+        C 143 210, 166 212, 184 196
+        C 204 184, 232 168, 232 149
+        C 232 129, 201 129, 190 156
+        C 179 185, 190 206, 214 205
+        C 236 204, 253 190, 266 171
+        C 290 138, 320 88, 320 58
+        C 320 30, 293 34, 284 80
+        C 276 122, 262 180, 274 198
+        C 285 214, 306 202, 321 181
+        C 345 146, 375 90, 375 60
+        C 375 32, 348 36, 339 82
+        C 331 124, 317 180, 329 198
+        C 340 214, 362 206, 378 188
+        C 386 160, 408 137, 433 137
+        C 458 137, 464 164, 450 187
+        C 434 213, 397 213, 395 186
+        C 393 162, 412 137, 433 137
+        C 439 158, 465 166, 500 148"/>
+    </svg>
+
+<script>
+  const path = document.getElementById('hello');
+  const length = path.getTotalLength();
+  let animation;
+
+  path.style.strokeDasharray = `${length} ${length * 2}`;
+
+  function play() {
+    if (animation) animation.cancel();
+    animation = path.animate(
+      [
+        { strokeDashoffset: length, opacity: 0, offset: 0 },
+        { opacity: 1, offset: 0.02 },
+        { strokeDashoffset: 0, opacity: 1, offset: 0.65 },
+        { strokeDashoffset: 0, opacity: 1, offset: 0.9 },
+        { strokeDashoffset: 0, opacity: 0, offset: 1 }
+      ],
+      { duration: 5000, easing: 'ease-in-out', iterations: Infinity }
+    );
+  }
+
+  document.getElementById('screen').addEventListener('click', play);
+  play();
+</script>
+</body>
+</html>
