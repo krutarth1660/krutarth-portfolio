@@ -1,64 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="kv-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0d1326" />
-      <stop offset="100%" stop-color="#05070e" />
+    <linearGradient id="kv-pro-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#030712" />
     </linearGradient>
-    <linearGradient id="kv-rgb" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff4d6d" />
-      <stop offset="28%" stop-color="#ffbe0b" />
-      <stop offset="56%" stop-color="#00f5d4" />
-      <stop offset="82%" stop-color="#3a86ff" />
-      <stop offset="100%" stop-color="#c77dff" />
+    <linearGradient id="kv-pro-frame" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#2563eb" />
     </linearGradient>
-    <linearGradient id="kv-glass" x1="12" y1="6" x2="52" y2="34" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
+    <linearGradient id="kv-pro-metal" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+    <linearGradient id="kv-pro-accent" x1="30" y1="18" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#3b82f6" />
     </linearGradient>
   </defs>
 
-  <!-- Dark Frosted Squircle Base -->
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#kv-bg)" />
+  <!-- Obsidian Frosted Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#kv-pro-bg)" />
 
-  <!-- Top Frosted Glass Reflection -->
-  <rect x="3" y="3" width="58" height="28" rx="15" fill="url(#kv-glass)" />
+  <!-- Subtle Inner Glass Sheen -->
+  <path
+    d="M17 3H47C54.732 3 61 9.26801 61 17V25C45 29 19 29 3 25V17C3 9.26801 9.26801 3 17 3Z"
+    fill="#ffffff"
+    fill-opacity="0.06"
+  />
 
-  <!-- RGB Prismatic Border -->
+  <!-- Precision Metallic + Cyan Border -->
   <rect
     x="2"
     y="2"
     width="60"
     height="60"
-    rx="16"
-    stroke="url(#kv-rgb)"
-    stroke-width="2.5"
+    rx="15"
+    stroke="url(#kv-pro-frame)"
+    stroke-width="2.2"
   />
 
-  <!-- Geometric K + V Monogram -->
-  <!-- K vertical stem -->
+  <!-- Architectural K (Brushed Platinum) -->
   <path
     d="M16 18V46"
-    stroke="url(#kv-rgb)"
-    stroke-width="4.5"
+    stroke="url(#kv-pro-metal)"
+    stroke-width="4.8"
     stroke-linecap="round"
   />
-  <!-- K upper & lower arms -->
   <path
-    d="M30 18L17.5 31.5L30.5 46"
-    stroke="url(#kv-rgb)"
-    stroke-width="4.5"
+    d="M30 18L18.5 31.5L30.5 46"
+    stroke="url(#kv-pro-metal)"
+    stroke-width="4.8"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <!-- V monogram -->
+
+  <!-- Precision V (Electric Cyan-Sapphire) -->
   <path
-    d="M34.5 18L42.5 46L50.5 18"
-    stroke="#ffffff"
-    stroke-opacity="0.92"
-    stroke-width="4.5"
+    d="M35 18L42.5 46L50 18"
+    stroke="url(#kv-pro-accent)"
+    stroke-width="4.8"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <!-- Crisp Specular Dot -->
-  <circle cx="42.5" cy="18" r="2.2" fill="#00f5d4" />
 </svg>

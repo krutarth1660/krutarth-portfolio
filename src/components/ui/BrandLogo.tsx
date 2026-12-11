@@ -8,44 +8,61 @@ export function BrandLogo({ className = 'h-9 w-9' }: { className?: string }) {
       aria-label="Krutarth Visavadiya KV Logo"
     >
       <defs>
-        <linearGradient id="nav-kv-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0d1326" />
-          <stop offset="100%" stopColor="#05070e" />
+        <linearGradient id="nav-kv-pro-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0f172a" />
+          <stop offset="100%" stopColor="#030712" />
         </linearGradient>
-        <linearGradient id="nav-kv-rgb" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ff4d6d" />
-          <stop offset="28%" stopColor="#ffbe0b" />
-          <stop offset="56%" stopColor="#00f5d4" />
-          <stop offset="82%" stopColor="#3a86ff" />
-          <stop offset="100%" stopColor="#c77dff" />
+        <linearGradient id="nav-kv-pro-frame" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="50%" stopColor="#e2e8f0" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#2563eb" />
         </linearGradient>
-        <linearGradient id="nav-kv-glass" x1="12" y1="6" x2="52" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.02" />
+        <linearGradient id="nav-kv-pro-metal" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#94a3b8" />
+        </linearGradient>
+        <linearGradient id="nav-kv-pro-accent" x1="30" y1="18" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="100%" stopColor="#3b82f6" />
         </linearGradient>
       </defs>
 
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nav-kv-bg)" />
-      <rect x="3" y="3" width="58" height="28" rx="15" fill="url(#nav-kv-glass)" />
-      <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#nav-kv-rgb)" strokeWidth="2.5" />
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#nav-kv-pro-bg)" />
+      <path
+        d="M17 3H47C54.732 3 61 9.26801 61 17V25C45 29 19 29 3 25V17C3 9.26801 9.26801 3 17 3Z"
+        fill="#ffffff"
+        fillOpacity="0.06"
+      />
+      <rect
+        x="2"
+        y="2"
+        width="60"
+        height="60"
+        rx="15"
+        stroke="url(#nav-kv-pro-frame)"
+        strokeWidth="2.2"
+      />
 
-      <path d="M16 18V46" stroke="url(#nav-kv-rgb)" strokeWidth="4.5" strokeLinecap="round" />
       <path
-        d="M30 18L17.5 31.5L30.5 46"
-        stroke="url(#nav-kv-rgb)"
-        strokeWidth="4.5"
+        d="M16 18V46"
+        stroke="url(#nav-kv-pro-metal)"
+        strokeWidth="4.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M30 18L18.5 31.5L30.5 46"
+        stroke="url(#nav-kv-pro-metal)"
+        strokeWidth="4.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M34.5 18L42.5 46L50.5 18"
-        stroke="#ffffff"
-        strokeOpacity="0.92"
-        strokeWidth="4.5"
+        d="M35 18L42.5 46L50 18"
+        stroke="url(#nav-kv-pro-accent)"
+        strokeWidth="4.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="42.5" cy="18" r="2.2" fill="#00f5d4" />
     </svg>
   );
 }
