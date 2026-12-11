@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { BrandLogo } from '../ui/BrandLogo';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -22,9 +23,7 @@ export function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5"
           >
-            <span className="glass-pill glass-rgb-text flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold tracking-tight">
-              KV
-            </span>
+            <BrandLogo className="h-9 w-9 shrink-0 drop-shadow-[0_0_10px_rgba(0,245,212,0.28)]" />
             <span className="text-sm font-semibold tracking-wide text-slate-100">
               Krutarth Visavadiya
             </span>
