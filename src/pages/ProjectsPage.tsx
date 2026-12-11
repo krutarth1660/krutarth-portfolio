@@ -1,9 +1,20 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FolderGit2 } from 'lucide-react';
 import { RESUME } from '../data/resume';
+import { TechLogo } from '../components/ui/TechLogo';
+
+const PROJECT_FILTERS = ['All', 'TheDigitalJams', 'Codage Habitation'];
 
 export function ProjectsPage() {
+  const [companyFilter, setCompanyFilter] = useState('All');
+
+  const filteredProjects =
+    companyFilter === 'All'
+      ? RESUME.projects
+      : RESUME.projects.filter((p) => p.company === companyFilter);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
@@ -12,23 +23,42 @@ export function ProjectsPage() {
       className="space-y-7"
     >
       <section className="glass-panel rounded-[2rem] p-7 sm:p-9">
-        <div className="flex items-start gap-3">
-          <div className="glass-pill mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
-            <FolderGit2 className="h-5 w-5 text-purple-300" />
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div className="flex items-start gap-3">
+            <div className="glass-pill mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
+              <FolderGit2 className="h-5 w-5 text-purple-300" />
+            </div>
+            <div>
+              <h1 className="glass-rgb-text text-2xl font-extrabold sm:text-4xl">
+                Projects &amp; Systems Built
+              </h1>
+              <p className="mt-1 text-sm text-slate-300">
+                Tap any project to inspect its programming languages, frameworks, system architecture, and security controls.
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="glass-rgb-text text-2xl font-extrabold sm:text-4xl">
-              Projects &amp; Systems Built
-            </h1>
-            <p className="mt-1 text-sm text-slate-300">
-              Tap any project below to open its full breakdown, programming languages used, architecture, and security details.
-            </p>
+
+          <div className="flex flex-wrap gap-2">
+            {PROJECT_FILTERS.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setCompanyFilter(filter)}
+                className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                  companyFilter === filter
+                    ? 'glass-pill border-cyan-300/50 text-white'
+                    : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                {filter}
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="grid gap-5 md:grid-cols-2">
-        {RESUME.projects.map((project) => (
+        {filteredProjects.map((project) => (
           <Link
             key={project.slug}
             to={`/projects/${project.slug}`}
@@ -55,16 +85,17 @@ export function ProjectsPage() {
               </p>
 
               <div className="mt-4">
-                <div className="mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                <div className="mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                   Languages Used
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {project.languagesUsed.map((lang) => (
                     <span
                       key={lang}
-                      className="glass-pill rounded-md px-2.5 py-1 font-mono text-xs text-cyan-200"
+                      className="glass-pill inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-xs text-cyan-100"
                     >
-                      {lang}
+                      <TechLogo name={lang} />
+                      <span>{lang}</span>
                     </span>
                   ))}
                 </div>

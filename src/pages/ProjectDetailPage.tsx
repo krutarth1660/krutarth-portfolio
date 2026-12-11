@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Code2,
   Cpu,
@@ -9,10 +10,12 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { RESUME } from '../data/resume';
+import { TechLogo } from '../components/ui/TechLogo';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const project = RESUME.projects.find((p) => p.slug === slug);
+  const index = RESUME.projects.findIndex((p) => p.slug === slug);
+  const project = index >= 0 ? RESUME.projects[index] : undefined;
 
   if (!project) {
     return (
@@ -31,6 +34,11 @@ export function ProjectDetailPage() {
       </div>
     );
   }
+
+  const prevProject =
+    index > 0 ? RESUME.projects[index - 1] : RESUME.projects[RESUME.projects.length - 1];
+  const nextProject =
+    index < RESUME.projects.length - 1 ? RESUME.projects[index + 1] : RESUME.projects[0];
 
   return (
     <motion.div
@@ -73,21 +81,22 @@ export function ProjectDetailPage() {
         </p>
       </section>
 
-      {/* Languages & Tech Stack */}
+      {/* Languages & Tech Stack with Brand Logos */}
       <div className="grid gap-5 md:grid-cols-2">
         <section className="glass-panel rounded-2xl p-6">
           <div className="flex items-center gap-2.5 text-sm font-bold text-white">
             <Code2 className="h-5 w-5 text-cyan-300" />
             <h2>Languages Used</h2>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2.5">
             {project.languagesUsed.map((lang) => (
-              <span
+              <div
                 key={lang}
-                className="glass-pill rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-cyan-200"
+                className="glass-pill inline-flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-xs font-semibold text-cyan-100"
               >
-                {lang}
-              </span>
+                <TechLogo name={lang} size="md" />
+                <span>{lang}</span>
+              </div>
             ))}
           </div>
         </section>
@@ -97,14 +106,15 @@ export function ProjectDetailPage() {
             <Layers className="h-5 w-5 text-purple-300" />
             <h2>Frameworks, Databases &amp; Tools</h2>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2.5">
             {project.stack.map((tech) => (
-              <span
+              <div
                 key={tech}
-                className="glass-pill rounded-lg px-3 py-1.5 font-mono text-xs text-slate-100"
+                className="glass-pill inline-flex items-center gap-2 rounded-xl px-3 py-2 font-mono text-xs text-slate-100"
               >
-                {tech}
-              </span>
+                <TechLogo name={tech} size="sm" />
+                <span>{tech}</span>
+              </div>
             ))}
           </div>
         </section>
@@ -158,6 +168,35 @@ export function ProjectDetailPage() {
             ))}
           </ul>
         </section>
+      </div>
+
+      {/* Previous / Next Project Navigation */}
+      <div className="grid gap-4 pt-2 sm:grid-cols-2">
+        <Link
+          to={`/projects/${prevProject.slug}`}
+          className="glass-panel glass-panel-hover flex items-center justify-between rounded-2xl p-4"
+        >
+          <div className="flex items-center gap-3">
+            <ArrowLeft className="h-4 w-4 text-cyan-300" />
+            <div>
+              <div className="text-[11px] text-slate-400 uppercase">Previous Project</div>
+              <div className="text-sm font-bold text-white">{prevProject.title}</div>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          to={`/projects/${nextProject.slug}`}
+          className="glass-panel glass-panel-hover flex items-center justify-between rounded-2xl p-4 text-right"
+        >
+          <div className="ml-auto flex items-center gap-3">
+            <div>
+              <div className="text-[11px] text-slate-400 uppercase">Next Project</div>
+              <div className="text-sm font-bold text-white">{nextProject.title}</div>
+            </div>
+            <ArrowRight className="h-4 w-4 text-cyan-300" />
+          </div>
+        </Link>
       </div>
     </motion.div>
   );
