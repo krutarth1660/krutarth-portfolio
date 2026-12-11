@@ -45,12 +45,13 @@ export function HelloIntro({ onComplete }: HelloIntroProps) {
     layers.forEach((path) => {
       const length = path.getTotalLength();
       path.style.strokeDasharray = `${length} ${length * 2}`;
+      const targetOpacity = Number(path.dataset.opacity ?? 1);
       const anim = path.animate(
         [
           { strokeDashoffset: length, opacity: 0, offset: 0 },
-          { opacity: Number(path.dataset.opacity ?? 1), offset: 0.03 },
-          { strokeDashoffset: 0, opacity: Number(path.dataset.opacity ?? 1), offset: 0.68 },
-          { strokeDashoffset: 0, opacity: Number(path.dataset.opacity ?? 1), offset: 0.88 },
+          { opacity: targetOpacity, offset: 0.03 },
+          { strokeDashoffset: 0, opacity: targetOpacity, offset: 0.68 },
+          { strokeDashoffset: 0, opacity: targetOpacity, offset: 0.88 },
           { strokeDashoffset: 0, opacity: 0, offset: 1 },
         ],
         {
@@ -74,8 +75,8 @@ export function HelloIntro({ onComplete }: HelloIntroProps) {
 
   return (
     <div className="flex w-full max-w-2xl flex-col items-center justify-center px-6">
-      <div className="glass-panel relative w-full overflow-hidden rounded-[2rem] border border-white/25 bg-white/[0.06] px-6 py-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_25px_70px_-15px_rgba(0,0,0,0.75)] backdrop-blur-3xl sm:px-12 sm:py-16">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/[0.08] to-transparent" />
+      <div className="relative w-full overflow-hidden rounded-[2rem] border border-white/20 bg-white/[0.045] px-6 py-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_30px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-3xl sm:px-12 sm:py-16">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/[0.07] to-transparent" />
         <svg
           ref={svgRef}
           viewBox="30 25 482 200"
@@ -85,52 +86,53 @@ export function HelloIntro({ onComplete }: HelloIntroProps) {
         >
           <GlassSvgDefs idPrefix="hello" x1={40} x2={500} />
 
-          {/* Layer 1: Soft Crystal Glass Halo */}
+          {/* Layer 1: 3D Depth Drop Shadow */}
           <path
-            data-layer="glow"
-            data-opacity="0.32"
+            data-layer="shadow"
+            data-opacity="0.55"
             d={HELLO_PATH}
+            transform="translate(2, 3.5)"
             fill="none"
-            stroke="#bae6fd"
-            strokeWidth={22}
+            stroke="#020617"
+            strokeWidth={16}
             strokeLinecap="round"
             strokeLinejoin="round"
-            filter="url(#hello-glow)"
+            filter="url(#hello-shadow)"
           />
 
-          {/* Layer 2: Frosted Glass Outer Body */}
+          {/* Layer 2: Glass Outer Rim */}
           <path
-            data-layer="glass"
-            data-opacity="0.45"
+            data-layer="rim"
+            data-opacity="0.5"
             d={HELLO_PATH}
             fill="none"
-            stroke="url(#hello-liquid-edge)"
-            strokeWidth={17}
+            stroke="url(#hello-glass-rim)"
+            strokeWidth={15.5}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
 
-          {/* Layer 3: Liquid Glass Core */}
+          {/* Layer 3: Transparent Liquid Glass Body */}
           <path
             data-layer="core"
-            data-opacity="0.72"
+            data-opacity="0.95"
             d={HELLO_PATH}
             fill="none"
-            stroke="url(#hello-liquid-body)"
-            strokeWidth={12}
+            stroke="url(#hello-glass-fill)"
+            strokeWidth={12.5}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
 
-          {/* Layer 4: Crisp Specular Liquid Rim */}
+          {/* Layer 4: Razor-Thin Specular Highlight */}
           <path
             data-layer="specular"
-            data-opacity="0.96"
+            data-opacity="0.85"
             d={HELLO_PATH}
-            transform="translate(-1.2, -1.6)"
+            transform="translate(-1.5, -2)"
             fill="none"
             stroke="url(#hello-specular)"
-            strokeWidth={3.2}
+            strokeWidth={1.5}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
