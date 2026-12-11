@@ -74,57 +74,58 @@ export function HelloIntro({ onComplete }: HelloIntroProps) {
 
   return (
     <div className="flex w-full max-w-2xl flex-col items-center justify-center px-6">
-      <div className="glass-panel relative w-full rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16">
+      <div className="glass-panel relative w-full overflow-hidden rounded-[2rem] border border-white/25 bg-white/[0.06] px-6 py-12 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_25px_70px_-15px_rgba(0,0,0,0.75)] backdrop-blur-3xl sm:px-12 sm:py-16">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/[0.08] to-transparent" />
         <svg
           ref={svgRef}
           viewBox="30 25 482 200"
           role="img"
           aria-label="hello"
-          className="mx-auto w-full max-w-[560px] overflow-visible"
+          className="relative mx-auto w-full max-w-[560px] overflow-visible"
         >
           <GlassSvgDefs idPrefix="hello" x1={40} x2={500} />
 
-          {/* Layer 1: RGB Chromatic Glow Aura */}
+          {/* Layer 1: Soft Crystal Glass Halo */}
           <path
             data-layer="glow"
-            data-opacity="0.45"
+            data-opacity="0.32"
             d={HELLO_PATH}
             fill="none"
-            stroke="url(#hello-rgb)"
-            strokeWidth={24}
+            stroke="#bae6fd"
+            strokeWidth={22}
             strokeLinecap="round"
             strokeLinejoin="round"
             filter="url(#hello-glow)"
           />
 
-          {/* Layer 2: Frosted Translucent Glass Body */}
+          {/* Layer 2: Frosted Glass Outer Body */}
           <path
             data-layer="glass"
-            data-opacity="0.28"
+            data-opacity="0.45"
             d={HELLO_PATH}
             fill="none"
-            stroke="#ffffff"
+            stroke="url(#hello-liquid-edge)"
             strokeWidth={17}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
 
-          {/* Layer 3: RGB Liquid Core */}
+          {/* Layer 3: Liquid Glass Core */}
           <path
             data-layer="core"
-            data-opacity="0.82"
+            data-opacity="0.72"
             d={HELLO_PATH}
             fill="none"
-            stroke="url(#hello-rgb)"
+            stroke="url(#hello-liquid-body)"
             strokeWidth={12}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
 
-          {/* Layer 4: Specular Glass Rim Highlight */}
+          {/* Layer 4: Crisp Specular Liquid Rim */}
           <path
             data-layer="specular"
-            data-opacity="0.92"
+            data-opacity="0.96"
             d={HELLO_PATH}
             transform="translate(-1.2, -1.6)"
             fill="none"

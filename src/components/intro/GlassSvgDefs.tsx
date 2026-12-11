@@ -7,50 +7,36 @@ interface GlassSvgDefsProps {
 export function GlassSvgDefs({ idPrefix, x1 = 40, x2 = 580 }: GlassSvgDefsProps) {
   return (
     <defs>
-      {/* Animated RGB Prismatic Gradient */}
+      {/* Liquid Glass Translucent Core Gradient */}
       <linearGradient
-        id={`${idPrefix}-rgb`}
+        id={`${idPrefix}-liquid-body`}
         gradientUnits="userSpaceOnUse"
         x1={x1}
         y1="0"
         x2={x2}
-        y2="0"
+        y2="320"
       >
-        <stop offset="0%" stopColor="#ff4d6d">
-          <animate
-            attributeName="stop-color"
-            values="#ff4d6d;#ffbe0b;#00f5d4;#3a86ff;#c77dff;#ff4d6d"
-            dur="6s"
-            repeatCount="indefinite"
-          />
-        </stop>
-        <stop offset="33%" stopColor="#ffbe0b">
-          <animate
-            attributeName="stop-color"
-            values="#ffbe0b;#00f5d4;#3a86ff;#c77dff;#ff4d6d;#ffbe0b"
-            dur="6s"
-            repeatCount="indefinite"
-          />
-        </stop>
-        <stop offset="66%" stopColor="#00f5d4">
-          <animate
-            attributeName="stop-color"
-            values="#00f5d4;#3a86ff;#c77dff;#ff4d6d;#ffbe0b;#00f5d4"
-            dur="6s"
-            repeatCount="indefinite"
-          />
-        </stop>
-        <stop offset="100%" stopColor="#7a7cff">
-          <animate
-            attributeName="stop-color"
-            values="#7a7cff;#c77dff;#ff4d6d;#ffbe0b;#00f5d4;#7a7cff"
-            dur="6s"
-            repeatCount="indefinite"
-          />
-        </stop>
+        <stop offset="0%" stopColor="#ffffff" stopOpacity="0.82" />
+        <stop offset="35%" stopColor="#e0f2fe" stopOpacity="0.58" />
+        <stop offset="70%" stopColor="#cbd5e1" stopOpacity="0.48" />
+        <stop offset="100%" stopColor="#f8fafc" stopOpacity="0.85" />
       </linearGradient>
 
-      {/* Glass Specular Edge Highlight */}
+      {/* Frosted Glass Outer Refraction Gradient */}
+      <linearGradient
+        id={`${idPrefix}-liquid-edge`}
+        gradientUnits="userSpaceOnUse"
+        x1={x1}
+        y1="300"
+        x2={x2}
+        y2="0"
+      >
+        <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.38" />
+        <stop offset="50%" stopColor="#ffffff" stopOpacity="0.24" />
+        <stop offset="100%" stopColor="#e2e8f0" stopOpacity="0.42" />
+      </linearGradient>
+
+      {/* Crisp Specular Liquid-Glass Shine */}
       <linearGradient
         id={`${idPrefix}-specular`}
         gradientUnits="userSpaceOnUse"
@@ -59,14 +45,14 @@ export function GlassSvgDefs({ idPrefix, x1 = 40, x2 = 580 }: GlassSvgDefsProps)
         x2={x2}
         y2="300"
       >
-        <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-        <stop offset="45%" stopColor="#e2f8ff" stopOpacity="0.45" />
-        <stop offset="100%" stopColor="#ffffff" stopOpacity="0.9" />
+        <stop offset="0%" stopColor="#ffffff" stopOpacity="0.98" />
+        <stop offset="45%" stopColor="#e0f2fe" stopOpacity="0.55" />
+        <stop offset="100%" stopColor="#ffffff" stopOpacity="0.95" />
       </linearGradient>
 
-      {/* Soft Chromatic Glow Filter */}
+      {/* Soft Crystal Glass Glow Filter */}
       <filter id={`${idPrefix}-glow`} x="-25%" y="-25%" width="150%" height="150%">
-        <feGaussianBlur stdDeviation="8" result="blur" />
+        <feGaussianBlur stdDeviation="7" result="blur" />
       </filter>
     </defs>
   );

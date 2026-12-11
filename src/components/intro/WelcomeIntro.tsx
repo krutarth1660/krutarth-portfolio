@@ -81,56 +81,57 @@ export function WelcomeIntro({ onComplete }: WelcomeIntroProps) {
 
   return (
     <div className="flex w-full max-w-2xl flex-col items-center justify-center px-6">
-      <div className="glass-panel relative w-full rounded-[2rem] px-6 py-8 sm:px-10 sm:py-10">
+      <div className="glass-panel relative w-full overflow-hidden rounded-[2rem] border border-white/25 bg-white/[0.06] px-6 py-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_25px_70px_-15px_rgba(0,0,0,0.75)] backdrop-blur-3xl sm:px-10 sm:py-10">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/[0.08] to-transparent" />
         <svg
           ref={svgRef}
           viewBox="0 0 640 630"
           role="img"
           aria-label="welcome to Krutarth Portfolio"
-          className="mx-auto max-h-[68vh] w-full max-w-[520px] overflow-visible"
+          className="relative mx-auto max-h-[68vh] w-full max-w-[520px] overflow-visible"
         >
           <GlassSvgDefs idPrefix="welcome" x1={60} x2={580} />
           <g>
             {WELCOME_PATHS.map((d, idx) => (
               <g key={idx} data-stroke-idx={idx}>
-                {/* Layer 1: RGB Chromatic Glow */}
+                {/* Layer 1: Soft Crystal Glass Halo */}
                 <path
                   data-layer="glow"
-                  data-opacity="0.42"
+                  data-opacity="0.3"
                   d={d}
                   fill="none"
-                  stroke="url(#welcome-rgb)"
-                  strokeWidth={24}
+                  stroke="#bae6fd"
+                  strokeWidth={22}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   filter="url(#welcome-glow)"
                 />
-                {/* Layer 2: Frosted Glass Body */}
+                {/* Layer 2: Frosted Glass Outer Body */}
                 <path
                   data-layer="glass"
-                  data-opacity="0.28"
+                  data-opacity="0.45"
                   d={d}
                   fill="none"
-                  stroke="#ffffff"
+                  stroke="url(#welcome-liquid-edge)"
                   strokeWidth={18}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                {/* Layer 3: RGB Liquid Core */}
+                {/* Layer 3: Liquid Glass Core */}
                 <path
                   data-layer="core"
-                  data-opacity="0.84"
+                  data-opacity="0.72"
                   d={d}
                   fill="none"
-                  stroke="url(#welcome-rgb)"
+                  stroke="url(#welcome-liquid-body)"
                   strokeWidth={13}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                {/* Layer 4: Specular Glass Highlight */}
+                {/* Layer 4: Crisp Specular Liquid Rim */}
                 <path
                   data-layer="specular"
-                  data-opacity="0.92"
+                  data-opacity="0.96"
                   d={d}
                   transform="translate(-1.3, -1.7)"
                   fill="none"
